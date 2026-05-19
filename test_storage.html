@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SonicPulse — Storage Test</title>
+  <style>
+    body { font-family: monospace; background: #121212; color: #e0e0e0; padding: 24px; }
+    h2 { color: #1DB954; }
+    .pass { color: #1DB954; }
+    .fail { color: #ff4444; }
+    .warn { color: #f0a500; }
+    pre { background: #1a1a1a; padding: 16px; border-radius: 8px; overflow-x: auto; font-size: 12px; }
+    .row { margin: 8px 0; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h2>storage.js — isCacheStale() Before &amp; After Test</h2>
+  <div id="output"><span class="warn">Running...</span></div>
+
+  <script src="test_storage_init.js"></script>
+  <script type="module" src="test_storage_run.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+.venv/
+node_modules/
+.DS_Store
+*.log
+.env
+dist/
+config.local.js

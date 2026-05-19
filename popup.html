@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SonicPulse</title>
+  <link rel="stylesheet" href="popup.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════════════
+     SCREEN 1: LOADING (shown by default)
+     ════════════════════════════════════════════════════════════════ -->
+<div id="screen-loading" class="screen active">
+  <div class="loading-container">
+    <div class="spinner"></div>
+    <p class="loading-text">Loading your stats...</p>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════
+     SCREEN 2: LOGIN
+     ════════════════════════════════════════════════════════════════ -->
+<div id="screen-login" class="screen">
+  <div class="login-glow"></div>
+  <div class="login-content">
+    <div class="login-logo">SP</div>
+    <h1 class="login-headline">Your music, quantified.</h1>
+    <p class="login-subtext">
+      Connect Spotify to see your top artists, tracks, and weekly insights. Refreshes every 24 hours.
+    </p>
+    <button class="btn-primary" id="btn-connect">
+      <span class="material-symbols-outlined" style="font-size:20px; font-variation-settings:'FILL' 1;">graphic_eq</span>
+      Connect with Spotify
+    </button>
+  </div>
+  <footer class="login-footer">
+    <p class="login-footer-text">No data leaves your browser.</p>
+  </footer>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════
+     SCREEN 3: ERROR
+     ════════════════════════════════════════════════════════════════ -->
+<div id="screen-error" class="screen">
+  <div class="error-container">
+    <div class="error-icon">✕</div>
+    <h1 class="error-headline">Something went wrong</h1>
+    <p class="error-message" id="error-message">Unable to load your data. Please try again.</p>
+    <button class="btn-primary" id="btn-retry">Try Again</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════
+     SCREEN 4: DASHBOARD — Card Carousel + Bottom Tab Bar
+     Height budget: 48 + 36 + 420 + 8 + 68 = 580px
+     ════════════════════════════════════════════════════════════════ -->
+<div id="screen-dashboard" class="screen">
+
+  <!-- ── ZONE 1: Navigation Bar (48px) ───────────────────────────── -->
+  <nav class="nav-bar" id="navbar">
+    <span class="nav-logo">SP</span>
+    <span class="nav-user" id="user-name"></span>
+    <div class="nav-actions">
+      <button class="icon-btn" id="btn-refresh" aria-label="Refresh">
+        <span class="material-symbols-outlined">refresh</span>
+      </button>
+      <button class="icon-btn" id="btn-logout" aria-label="Logout">
+        <span class="material-symbols-outlined">power_settings_new</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── ZONE 2: Countdown Banner (36px) ─────────────────────────── -->
+  <section class="countdown-banner" id="countdown-banner">
+    <div class="countdown-row">
+      <span class="material-symbols-outlined countdown-icon">timer</span>
+      <span class="countdown-label" id="countdown-text">
+        Next refresh in <span class="countdown-value" id="countdown-value"></span>
+      </span>
+    </div>
+    <div class="countdown-progress-track">
+      <div class="countdown-progress-fill" id="countdown-bar" style="width:50%;"></div>
+    </div>
+  </section>
+
+  <!-- ── ZONE 3: Carousel Viewport (420px) ───────────────────────── -->
+  <div id="carousel-viewport">
+    <div id="carousel-track">
+
+      <!-- ─────────────── CARD 1: TOP ARTISTS ─────────────────────── -->
+      <div id="card-artists" class="card-panel">
+        <div class="section-header">
+          <span class="section-title">TOP ARTISTS</span>
+          <span class="section-title" id="artists-period">May 2026</span>
+        </div>
+
+        <!-- Artist Row 1 (Gold rank) -->
+        <div class="list-row" data-row="artist-1">
+          <div class="rank-col">
+            <span class="rank-num rank-gold">1</span>
+          </div>
+          <div class="artist-img-container">
+            <div class="artist-fallback">
+              <span class="artist-initials" id="artist-1-initials"></span>
+            </div>
+            <img class="artist-photo" id="artist-1-img" alt="" src=""
+                 data-artist-id=""
+                 onload="this.style.opacity='1'; this.previousElementSibling.style.display='none';"
+                 onerror="this.style.opacity='0'; this.previousElementSibling.style.display='flex';"/>
+          </div>
+          <div class="text-col">
+            <span class="item-name artist-name"></span>
+          </div>
+          <button class="overflow-btn" aria-label="More options">
+            <span class="material-symbols-outlined">more_vert</span>
+          </button>
+        </div>
+
+        <!-- Artist Row 2 (Blue rank, drop, streak pill) -->
+        <div class="list-row" data-row="artist-2">
+          <div class="rank-col">
+            <span class="rank-num rank-blue">2</span>
+            <span class="rank-drop">▼</span>
+          </div>
+          <div class="artist-img-container">
+            <div class="artist-fallback">
+              <span class="artist-initials" id="artist-2-initials"></span>
+            </div>
+            <img class="artist-photo" id="artist-2-img" alt="" src=""
+                 data-artist-id=""
+                 onload="this.style.opacity='1'; this.previousElementSibling.style.display='none';"
+                 onerror="this.style.opacity='0'; this.previousElementSibling.style.display='flex';"/>
+          </div>
+          <div class="text-col text-col-gap">
+            <span class="item-name artist-name"></span>
+            <span class="pill-badge pill-green artist-streak"></span>
+          </div>
+          <button class="overflow-btn" aria-label="More options">
+            <span class="material-symbols-outlined">more_vert</span>
+          </button>
+        </div>
+
+        <!-- Artist Row 3 (Blue rank, drop, streak pill) -->
+        <div class="list-row" data-row="artist-3">
+          <div class="rank-col">
+            <span class="rank-num rank-blue">3</span>
+            <span class="rank-drop">▼</span>
+          </div>
+          <div class="artist-img-container">
+            <div class="artist-fallback">
+              <span class="artist-initials" id="artist-3-initials"></span>
+            </div>
+            <img class="artist-photo" id="artist-3-img" alt="" src=""
+                 data-artist-id=""
+                 onload="this.style.opacity='1'; this.previousElementSibling.style.display='none';"
+                 onerror="this.style.opacity='0'; this.previousElementSibling.style.display='flex';"/>
+          </div>
+          <div class="text-col text-col-gap">
+            <span class="item-name artist-name"></span>
+            <span class="pill-badge pill-green artist-streak"></span>
+          </div>
+          <button class="overflow-btn" aria-label="More options">
+            <span class="material-symbols-outlined">more_vert</span>
+          </button>
+        </div>
+
+        <!-- Artist Row 4 (Blue rank) -->
+        <div class="list-row" data-row="artist-4">
+          <div class="rank-col">
+            <span class="rank-num rank-blue">4</span>
+          </div>
+          <div class="artist-img-container">
+            <div class="artist-fallback">
+              <span class="artist-initials" id="artist-4-initials"></span>
+            </div>
+            <img class="artist-photo" id="artist-4-img" alt="" src=""
+                 data-artist-id=""
+                 onload="this.style.opacity='1'; this.previousElementSibling.style.display='none';"
+                 onerror="this.style.opacity='0'; this.previousElementSibling.style.display='flex';"/>
+          </div>
+          <div class="text-col">
+            <span class="item-name artist-name"></span>
+          </div>
+          <button class="overflow-btn" aria-label="More options">
+            <span class="material-symbols-outlined">more_vert</span>
+          </button>
+        </div>
+
+        <!-- Artist Row 5 (Blue rank) -->
+        <div class="list-row" data-row="artist-5">
+          <div class="rank-col">
+            <span class="rank-num rank-blue">5</span>
+          </div>
+          <div class="artist-img-container">
+            <div class="artist-fallback">
+              <span class="artist-initials" id="artist-5-initials"></span>
+            </div>
+            <img class="artist-photo" id="artist-5-img" alt="" src=""
+                 data-artist-id=""
+                 onload="this.style.opacity='1'; this.previousElementSibling.style.display='none';"
+                 onerror="this.style.opacity='0'; this.previousElementSibling.style.display='flex';"/>
+          </div>
+          <div class="text-col">
+            <span class="item-name artist-name"></span>
+          </div>
+          <button class="overflow-btn" aria-label="More options">
+            <span class="material-symbols-outlined">more_vert</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ─────────────── CARD 2: TOP TRACKS ──────────────────────── -->
+      <div id="card-tracks" class="card-panel">
+        <div class="section-header">
+          <span class="section-title">TOP TRACKS</span>
+          <span class="section-title" id="tracks-period">May 2026</span>
+        </div>
+
+        <!-- Track Row 1 (Gold rank, gold play count, shadow) -->
+        <div class="list-row" data-row="track-1">
+          <div class="rank-col">
+            <span class="rank-num rank-gold">1</span>
+          </div>
+          <div class="track-art-container track-art-shadow" style="background:#1A3A2A;">
+            <span class="material-symbols-outlined fallback-note">music_note</span>
+            <img alt="" class="track-art" data-track-id="" src=""
+                 onload="this.style.opacity='1'; this.previousElementSibling.style.display='none';"
+                 onerror="this.style.opacity='0'; this.previousElementSibling.style.display='flex';"/>
+          </div>
+          <div class="text-col">
+            <span class="item-name track-name"></span>
+            <span class="item-subtitle track-artist"></span>
+          </div>
+          <span class="play-count play-count-gold track-plays"></span>
+        </div>
+
+        <!-- Track Row 2 (Blue rank) -->
+        <div class="list-row" data-row="track-2">
+          <div class="rank-col">
+            <span class="rank-num rank-blue">2</span>
+          </div>
+          <div class="track-art-container" style="background:#1A1A2A;">
+            <span class="material-symbols-outlined fallback-note">music_note</span>
+            <img alt="" class="track-art" data-track-id="" src=""
+                 onload="this.style.opacity='1'; this.previousElementSibling.style.display='none';"
+                 onerror="this.style.opacity='0'; this.previousElementSibling.style.display='flex';"/>
+          </div>
+          <div class="text-col">
+            <span class="item-name track-name"></span>
+            <span class="item-subtitle track-artist"></span>
+          </div>
+          <span class="play-count track-plays"></span>
+        </div>
+
+        <!-- Track Row 3 (Blue rank) -->
+        <div class="list-row" data-row="track-3">
+          <div class="rank-col">
+            <span class="rank-num rank-blue">3</span>
+          </div>
+          <div class="track-art-container" style="background:#2A1A1A;">
+            <span class="material-symbols-outlined fallback-note">music_note</span>
+            <img alt="" class="track-art" data-track-id="" src=""
+                 onload="this.style.opacity='1'; this.previousElementSibling.style.display='none';"
+                 onerror="this.style.opacity='0'; this.previousElementSibling.style.display='flex';"/>
+          </div>
+          <div class="text-col">
+            <span class="item-name track-name"></span>
+            <span class="item-subtitle track-artist"></span>
+          </div>
+          <span class="play-count track-plays"></span>
+        </div>
+
+        <!-- Track Row 4 (Blue rank) -->
+        <div class="list-row" data-row="track-4">
+          <div class="rank-col">
+            <span class="rank-num rank-blue">4</span>
+          </div>
+          <div class="track-art-container" style="background:#2A2020;">
+            <span class="material-symbols-outlined fallback-note">music_note</span>
+            <img alt="" class="track-art" data-track-id="" src=""
+                 onload="this.style.opacity='1'; this.previousElementSibling.style.display='none';"
+                 onerror="this.style.opacity='0'; this.previousElementSibling.style.display='flex';"/>
+          </div>
+          <div class="text-col">
+            <span class="item-name track-name"></span>
+            <span class="item-subtitle track-artist"></span>
+          </div>
+          <span class="play-count track-plays"></span>
+        </div>
+
+        <!-- Track Row 5 (Blue rank, drop, neutral pill) -->
+        <div class="list-row" data-row="track-5">
+          <div class="rank-col">
+            <span class="rank-num rank-blue">5</span>
+            <span class="rank-drop">▼</span>
+          </div>
+          <div class="track-art-container" style="background:#201A2A;">
+            <span class="material-symbols-outlined fallback-note">music_note</span>
+            <img alt="" class="track-art" data-track-id="" src=""
+                 onload="this.style.opacity='1'; this.previousElementSibling.style.display='none';"
+                 onerror="this.style.opacity='0'; this.previousElementSibling.style.display='flex';"/>
+          </div>
+          <div class="text-col text-col-gap">
+            <div>
+              <span class="item-name track-name" style="display:block;"></span>
+              <span class="item-subtitle track-artist" style="display:block;"></span>
+            </div>
+            <span class="pill-badge pill-neutral">1 month in top 5</span>
+          </div>
+          <span class="play-count track-plays" style="align-self:flex-start; margin-top:var(--space-xs);"></span>
+        </div>
+      </div>
+
+      <!-- ─────────────── CARD 3: HIGHLIGHT ───────────────────────── -->
+      <div id="card-highlight" class="card-panel">
+        <article class="highlight-card" id="highlight-card">
+          <div class="avatar-group">
+            <div class="avatar avatar-1">
+              <span class="avatar-initials-text" id="highlight-avatar-1-initials"></span>
+              <img alt="" id="highlight-avatar-1-img" src=""
+                   onload="this.style.opacity='1'; this.previousElementSibling.style.display='none';"
+                   onerror="this.style.opacity='0'; this.previousElementSibling.style.display='flex';"/>
+            </div>
+            <div class="avatar avatar-2">
+              <span class="avatar-initials-text" id="highlight-avatar-2-initials"></span>
+              <img alt="" id="highlight-avatar-2-img" src=""
+                   onload="this.style.opacity='1'; this.previousElementSibling.style.display='none';"
+                   onerror="this.style.opacity='0'; this.previousElementSibling.style.display='flex';"/>
+            </div>
+          </div>
+          <h2 class="highlight-headline" id="highlight-headline"></h2>
+          <p class="highlight-copy" id="highlight-copy"></p>
+          <div class="highlight-footer">
+            <span class="highlight-date" id="highlight-date"></span>
+            <button class="share-icon" aria-label="Share">↗</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- ─────────────── CARD 4: STATS ───────────────────────────── -->
+      <div id="card-stats" class="card-panel">
+        <div class="section-header">
+          <span class="section-title">YOUR STATS</span>
+          <span class="section-title" id="stats-period">May 2026</span>
+        </div>
+
+        <div class="stats-card">
+          <!-- Hero Stat -->
+          <div class="stat-hero">
+            <span class="stat-hero-value" id="stat-total-time"></span>
+            <span class="stat-hero-unit">min</span>
+            <p class="stat-hero-label">Total listening time</p>
+          </div>
+
+          <div class="stat-divider"></div>
+
+          <!-- Top Genre -->
+          <div class="stat-row">
+            <span class="stat-label">Top genre</span>
+            <span class="stat-value" id="stat-top-genre"></span>
+          </div>
+
+          <!-- Avg BPM -->
+          <div class="stat-row">
+            <span class="stat-label">Avg. BPM</span>
+            <span class="stat-value stat-value-green" id="stat-avg-bpm"></span>
+          </div>
+
+          <!-- Unique Artists -->
+          <div class="stat-row">
+            <span class="stat-label">Unique artists</span>
+            <span class="stat-value" id="stat-unique-artists"></span>
+          </div>
+
+          <!-- Unique Tracks -->
+          <div class="stat-row">
+            <span class="stat-label">Unique tracks</span>
+            <span class="stat-value" id="stat-unique-tracks"></span>
+          </div>
+
+          <div class="stat-divider"></div>
+
+          <!-- Listening Distribution Bar -->
+          <div>
+            <div class="stat-row">
+              <span class="stat-label">Listening distribution</span>
+              <span class="stat-value stat-value-green" id="stat-distribution-pct"></span>
+            </div>
+            <div class="stat-bar-track">
+              <div class="stat-bar-fill" id="stat-distribution-bar" style="width:0%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end #carousel-track -->
+  </div><!-- end #carousel-viewport -->
+
+  <!-- ── ZONE 4: Dot Indicators (8px) ────────────────────────────── -->
+  <div id="dot-indicators">
+    <div class="dot active" id="dot-0"></div>
+    <div class="dot" id="dot-1"></div>
+    <div class="dot" id="dot-2"></div>
+    <div class="dot" id="dot-3"></div>
+  </div>
+
+  <!-- ── ZONE 5: Bottom Tab Bar (68px) ───────────────────────────── -->
+  <nav id="tab-bar">
+    <div class="tab" id="tab-artists">
+      <div class="tab-indicator"></div>
+      <span class="material-symbols-outlined tab-icon">music_note</span>
+      <span class="tab-label">Artists</span>
+    </div>
+    <div class="tab" id="tab-tracks">
+      <div class="tab-indicator"></div>
+      <span class="material-symbols-outlined tab-icon">album</span>
+      <span class="tab-label">Tracks</span>
+    </div>
+    <div class="tab" id="tab-highlight">
+      <div class="tab-indicator"></div>
+      <span class="material-symbols-outlined tab-icon">auto_awesome</span>
+      <span class="tab-label">Highlight</span>
+    </div>
+    <div class="tab" id="tab-stats">
+      <div class="tab-indicator"></div>
+      <span class="material-symbols-outlined tab-icon">bar_chart</span>
+      <span class="tab-label">Stats</span>
+    </div>
+  </nav>
+
+</div><!-- end #screen-dashboard -->
+
+<script type="module" src="popup.js"></script>
+</body>
+</html>

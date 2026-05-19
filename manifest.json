@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "SonicPulse",
+  "version": "1.0.0",
+  "description": "Your Spotify listening insights — top artists, top tracks, weekly highlights. Refreshes every 24 hours.",
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "48": "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": ["storage", "alarms", "notifications", "identity"],
+  "host_permissions": [
+    "https://api.spotify.com/*",
+    "https://accounts.spotify.com/*",
+    "https://i.scdn.co/*",
+    "https://mosaic.scdn.co/*",
+    "https://thisis-images.scdn.co/*"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["callback.html"],
+      "matches": ["https://accounts.spotify.com/*"]
+    }
+  ]
+}
