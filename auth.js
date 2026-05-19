@@ -74,7 +74,9 @@ export async function initiateLogin() {
 
     if (!redirectUrl) throw new Error('Auth flow was cancelled or returned no URL');
 
-    const redirectParams = new URLSearchParams(new URL(redirectUrl).search);
+    // chromiumapp.org redirects may carry params in query string OR fragment
+    const parsed = new URL(redirectUrl);
+    const redirectParams = new URLSearchParams(parsed.search || parsed.hash.replace('#', '?'));
     const code = redirectParams.get('code');
     const returnedState = redirectParams.get('state');
 

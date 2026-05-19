@@ -27,11 +27,5 @@
     "https://i.scdn.co/*",
     "https://mosaic.scdn.co/*",
     "https://thisis-images.scdn.co/*"
-  ],
-  "web_accessible_resources": [
-    {
-      "resources": ["callback.html"],
-      "matches": ["https://accounts.spotify.com/*"]
-    }
   ]
 }

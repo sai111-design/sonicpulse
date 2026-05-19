@@ -43,7 +43,7 @@ After loading, Chrome assigns an extension ID. You need this for Spotify auth:
 1. Copy the extension ID from `chrome://extensions` (shown under the extension name)
 2. Go to your [Spotify Developer Dashboard](https://developer.spotify.com/dashboard)
 3. Open your SonicPulse app settings
-4. Under **Redirect URIs**, add: `chrome-extension://YOUR_EXTENSION_ID/callback.html`
+4. Under **Redirect URIs**, add: `https://YOUR_EXTENSION_ID.chromiumapp.org/`
 5. Save
 
 ## Step 5: First Login
@@ -61,7 +61,7 @@ Every time you remove and re-load the extension, Chrome may assign a new ID. Upd
 
 ### Redirect URI mismatch error
 
-Make sure the redirect URI in your Spotify app settings **exactly** matches `chrome-extension://YOUR_ID/callback.html`. No trailing slashes, no typos.
+Make sure the redirect URI in your Spotify app settings **exactly** matches `https://YOUR_ID.chromiumapp.org/`. Include the trailing slash.
 
 ### "Something went wrong" error screen
 

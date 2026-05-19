@@ -45,6 +45,21 @@ function showToast(text) {
   }, 3000);
 }
 
+// ── Image Fallbacks (replaces inline onload/onerror blocked by MV3 CSP) ──
+
+function setupImageFallbacks() {
+  document.querySelectorAll('.artist-photo, .track-art, .avatar img').forEach(img => {
+    img.addEventListener('load', function () {
+      this.style.opacity = '1';
+      if (this.previousElementSibling) this.previousElementSibling.style.display = 'none';
+    });
+    img.addEventListener('error', function () {
+      this.style.opacity = '0';
+      if (this.previousElementSibling) this.previousElementSibling.style.display = 'flex';
+    });
+  });
+}
+
 // ── Screen Manager ──────────────────────────────────────
 
 function showScreen(screenId) {
@@ -333,6 +348,8 @@ async function loadDashboard() {
 // ── DOMContentLoaded ────────────────────────────────────
 
 document.addEventListener('DOMContentLoaded', () => {
+  setupImageFallbacks();
+
   CARDS.forEach((name, i) => {
     const tab = document.getElementById(`tab-${name}`);
     if (tab) tab.addEventListener('click', () => navigateToCard(i));

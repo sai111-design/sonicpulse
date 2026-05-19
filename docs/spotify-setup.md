@@ -18,7 +18,7 @@ Go to [developer.spotify.com/dashboard](https://developer.spotify.com/dashboard)
 
 1. Under **Redirect URIs**, enter:
    ```
-   chrome-extension://YOUR_EXTENSION_ID/callback.html
+   https://YOUR_EXTENSION_ID.chromiumapp.org/
    ```
 2. **How to find your extension ID:**
    - Load the extension unpacked in Chrome (see [installation.md](installation.md))
